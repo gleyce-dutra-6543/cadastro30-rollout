@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano de Rollout — Cadastro 3.0 FARM BR</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+<style>
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; }
+body { font-family: 'Roboto', sans-serif; background: #F0F0F0; color: #171717; min-height: 100vh; }
+
+/* ── Tokens (DS da Central de Ajuda Cadastro 3.0) ──── */
+:root {
+  --font:           'Roboto', sans-serif;
+  --text-xxus:      0.625rem;
+  --text-xus:       0.75rem;
+  --text-us:        0.875rem;
+  --text-xxs:       1rem;
+  --text-xs:        1.125rem;
+  --text-md:        1.375rem;
+  --text-lg:        1.75rem;
+  --c-primary:      #171717;
+  --c-secondary:    #545454;
+  --c-support:      #7A7A7A;
+  --c-border:       #D6D6D6;
+  --c-border-card:  #E6E6E6;
+  --c-border-sub:   #EFEFEF;
+  --c-bg-page:      #FAFAFA;
+  --c-bg-brand:     #333333;
+  --c-pos-bg:       hsl(162,68%,95%);  --c-pos-line: hsl(164,75%,31%);  --c-pos-text: hsl(164,75%,30%);
+  --c-warn-bg:      hsl(33,90%,96%);   --c-warn-line: hsl(32,88%,58%);  --c-warn-text: hsl(32,74%,38%);
+  --c-info-bg:      hsl(205,100%,95%); --c-info-line: hsl(205,67%,49%); --c-info-text: hsl(205,60%,34%);
+  --c-neg-bg:       hsl(7,64%,95%);    --c-neg-line:  hsl(5,78%,43%);   --c-neg-text:  hsl(5,70%,35%);
+  --c-tag-g-bg:     hsl(162,68%,93%);  --c-tag-g-text: hsl(164,75%,30%);
+  --c-tag-a-bg:     hsl(33,90%,94%);   --c-tag-a-text: hsl(32,74%,38%);
+  --c-tag-r-bg:     hsl(7,64%,94%);    --c-tag-r-text: hsl(5,78%,40%);
+  --c-tag-b-bg:     hsl(205,100%,94%); --c-tag-b-text: hsl(205,67%,42%);
+  --c-tag-n-bg:     #F0F0F0;           --c-tag-n-text: #545454;
+  --c-tag-p-bg:     hsl(245,40%,93%);  --c-tag-p-text: hsl(245,40%,40%);
+  --radius-sm:      4px;
+  --radius-md:      8px;
+  --radius-pill:    500px;
+}
+
+/* ── Container ──────────────────────────────────────── */
+.container { max-width: 1440px; margin: 0 auto; padding: 0 32px; }
+
+/* ════════════════════════════════════════════════════
+   HEADER
+════════════════════════════════════════════════════ */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--c-bg-brand);
+  height: 56px;
+  border-bottom: 1px solid rgba(0,0,0,.2);
+}
+.site-header .inner {
+  display: flex; align-items: center; gap: 24px; height: 100%;
+  max-width: 1440px; margin: 0 auto; padding: 0 32px;
+}
+.brand { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.brand-name { font-size: var(--text-us); font-weight: 700; color: #fff; letter-spacing: .01em; }
+.brand-dot  { color: rgba(255,255,255,.25); font-size: var(--text-us); }
+.brand-sub  { font-size: var(--text-us); color: rgba(255,255,255,.45); }
+
+.hdr-actions { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.hdr-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font); font-size: var(--text-xus); font-weight: 500;
+  color: rgba(255,255,255,.7); background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12); padding: 7px 12px;
+  border-radius: var(--radius-sm); cursor: pointer; transition: all .15s;
+}
+.hdr-btn:hover { background: rgba(255,255,255,.15); color: #fff; }
+.hdr-btn i { font-size: 13px; }
+
+/* ════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════ */
+.hero {
+  background: var(--c-bg-brand);
+  padding: 44px 32px 56px;
+  border-bottom: 1px solid rgba(0,0,0,.25);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.04), transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(255,255,255,.03), transparent 60%);
+  pointer-events: none;
+}
+.hero-inner { max-width: 1440px; margin: 0 auto; padding: 0 32px; position: relative; }
+.hero-eyebrow {
+  font-size: var(--text-xxus); font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: rgba(255,255,255,.4); margin-bottom: 10px;
+}
+.hero-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700; color: #fff; line-height: 1.15;
+  margin-bottom: 6px;
+}
+.hero-sub {
+  font-size: var(--text-us); color: rgba(255,255,255,.55); max-width: 640px;
+  line-height: 1.5;
+}
+.hero-stats {
+  display: flex; gap: 32px; margin-top: 28px;
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08);
+}
+.hero-stat-num {
+  font-size: var(--text-lg); font-weight: 700; color: #fff; line-height: 1;
+  display: block; margin-bottom: 4px;
+}
+.hero-stat-lbl {
+  font-size: var(--text-xxus); font-weight: 500;
+  text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.4);
+}
+
+/* ════════════════════════════════════════════════════
+   PAGE LAYOUT
+════════════════════════════════════════════════════ */
+.page-body  { padding: 28px 0 80px; }
+
+/* ════════════════════════════════════════════════════
+   SECTION (.cs)
+════════════════════════════════════════════════════ */
+.cs {
+  border: 1px solid var(--c-border-card);
+  background: #fff;
+  margin-bottom: 16px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.cs-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; background: var(--c-bg-page);
+  border-bottom: 1px solid var(--c-border-card);
+}
+.cs-hdr-left { display: flex; align-items: center; gap: 10px; }
+.cs-label {
+  font-weight: 700; font-size: var(--text-xxus);
+  letter-spacing: .1em; text-transform: uppercase; color: var(--c-secondary);
+}
+.cs-count {
+  font-size: var(--text-xxus); color: #ABABAB; font-weight: 400;
+}
+.cs-body { padding: 0; }
+
+/* ════════════════════════════════════════════════════
+   TIMELINE — agenda presencial
+════════════════════════════════════════════════════ */
+.tl-wrap { padding: 24px 18px; }
+.tl-track {
+  position: relative; padding-left: 28px;
+}
+.tl-track::before {
+  content: ''; position: absolute; left: 8px; top: 12px; bottom: 12px;
+  width: 2px; background: linear-gradient(to bottom, var(--c-border-card), var(--c-border-sub));
+}
+.tl-item {
+  position: relative; padding: 14px 0;
+  border-bottom: 1px dashed var(--c-border-sub);
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-item::before {
+  content: ''; position: absolute; left: -28px; top: 22px;
+  width: 18px; height: 18px;
+  background: #fff;
+  border: 2px solid var(--c-primary);
+  border-radius: 50%;
+  z-index: 1;
+}
+.tl-item.done::before {
+  background: var(--c-pos-line);
+  border-color: var(--c-pos-line);
+}
+.tl-item.done::after {
+  content: '✓'; position: absolute; left: -25px; top: 22px;
+  color: #fff; font-size: 11px; font-weight: 700;
+  width: 12px; height: 18px; display: flex; align-items: center; justify-content: center;
+  z-index: 2;
+}
+.tl-item.next::before { border-color: var(--c-info-line); background: var(--c-info-bg); }
+.tl-item.range::before { background: var(--c-warn-bg); border-color: var(--c-warn-line); }
+
+.tl-date {
+  font-weight: 700; font-size: var(--text-us); color: var(--c-primary);
+  margin-bottom: 2px;
+}
+.tl-day {
+  font-size: var(--text-xxus); font-weight: 500;
+  color: var(--c-support); text-transform: uppercase; letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+.tl-people {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+}
+.person-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 10px 5px 5px;
+  background: #fff;
+  border: 1px solid var(--c-border-card);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xxus);
+  cursor: grab;
+  transition: all .12s;
+}
+.person-chip:hover { border-color: var(--c-primary); background: var(--c-bg-page); }
+.person-chip.dragging { opacity: .4; cursor: grabbing; }
+.person-avatar {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c-bg-brand); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase;
+}
+.person-name {
+  font-weight: 600; color: var(--c-primary);
+}
+.person-role {
+  color: var(--c-support); font-weight: 400;
+}
+.person-cadastros {
+  display: inline-flex; gap: 3px; margin-left: 4px;
+}
+
+.add-person {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px dashed var(--c-border);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-xxus); font-weight: 500;
+  color: var(--c-support); cursor: pointer;
+  transition: all .12s;
+}
+.add-person:hover { color: var(--c-primary); border-color: var(--c-primary); border-style: solid; }
+.add-person i { font-size: 11px; }
+
+.tl-mode-badge {
+  display: inline-block; font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  padding: 2px 8px; border-radius: var(--radius-pill);
+  margin-left: 8px; vertical-align: middle;
+}
+.tl-mode-badge.solo { background: var(--c-tag-b-bg); color: var(--c-tag-b-text); }
+.tl-mode-badge.duo  { background: var(--c-tag-a-bg); color: var(--c-tag-a-text); }
+.tl-mode-badge.week { background: var(--c-tag-p-bg); color: var(--c-tag-p-text); }
+
+/* ════════════════════════════════════════════════════
+   KANBAN DE ENTREGAS POR PACOTE
+════════════════════════════════════════════════════ */
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 16px;
+}
+.pack-col {
+  background: var(--c-bg-page);
+  border: 1px solid var(--c-border-card);
+  border-radius: var(--radius-md);
+  display: flex; flex-direction: column;
+  min-height: 200px;
+}
+.pack-col.drag-over {
+  background: var(--c-info-bg);
+  border-color: var(--c-info-line);
+}
+.pack-hdr {
+  padding: 12px 12px;
+  border-bottom: 1px solid var(--c-border-card);
+  background: #fff;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.pack-hdr-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 4px;
+}
+.pack-num {
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .06em;
+  color: var(--c-support);
+}
+.pack-count {
+  font-size: var(--text-xxus); color: #ABABAB;
+}
+.pack-title {
+  font-size: var(--text-us); font-weight: 700; color: var(--c-primary);
+  line-height: 1.25;
+}
+.pack-items {
+  flex: 1; padding: 8px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+
+.item-card {
+  background: #fff;
+  border: 1px solid var(--c-border-card);
+  border-radius: var(--radius-sm);
+  padding: 10px 11px 10px 11px;
+  cursor: grab;
+  transition: all .12s;
+  position: relative;
+}
+.item-card:hover { border-color: var(--c-support); box-shadow: 0 1px 3px rgba(0,0,0,.04); }
+.item-card.dragging { opacity: .4; cursor: grabbing; }
+.item-card.done { background: var(--c-pos-bg); border-color: var(--c-pos-line); }
+.item-card.done .item-title { text-decoration: line-through; color: var(--c-support); }
+
+.item-top {
+  display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px;
+}
+.item-check {
+  flex-shrink: 0;
+  width: 16px; height: 16px;
+  margin-top: 1px;
+  border: 1.5px solid var(--c-border);
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: all .12s;
+}
+.item-check:hover { border-color: var(--c-primary); }
+.item-check.checked {
+  background: var(--c-pos-line); border-color: var(--c-pos-line);
+}
+.item-check.checked::after {
+  content: '✓'; color: #fff; font-size: 11px; font-weight: 700; line-height: 1;
+}
+.item-id {
+  font-size: 9px; font-weight: 700;
+  color: var(--c-support);
+  background: var(--c-bg-page);
+  padding: 1px 6px; border-radius: var(--radius-sm);
+  font-family: 'Roboto', monospace;
+  flex-shrink: 0;
+}
+.item-title {
+  flex: 1;
+  font-size: var(--text-xus); font-weight: 500;
+  color: var(--c-primary); line-height: 1.4;
+}
+.item-meta {
+  display: flex; align-items: center; gap: 6px; margin-top: 6px;
+  flex-wrap: wrap;
+}
+.item-tags { display: inline-flex; gap: 4px; }
+
+/* Adicionar novo card */
+.add-card {
+  background: transparent;
+  border: 1px dashed var(--c-border);
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  font-size: var(--text-xxus); font-weight: 500;
+  color: var(--c-support); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  transition: all .12s;
+}
+.add-card:hover { color: var(--c-primary); border-color: var(--c-primary); border-style: solid; }
+
+/* ════════════════════════════════════════════════════
+   TAGS
+════════════════════════════════════════════════════ */
+.tag {
+  display: inline-flex; align-items: center; padding: 2px 7px;
+  border-radius: var(--radius-pill); font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em;
+}
+.t-g { background: var(--c-tag-g-bg); color: var(--c-tag-g-text); }
+.t-a { background: var(--c-tag-a-bg); color: var(--c-tag-a-text); }
+.t-r { background: var(--c-tag-r-bg); color: var(--c-tag-r-text); }
+.t-b { background: var(--c-tag-b-bg); color: var(--c-tag-b-text); }
+.t-n { background: var(--c-tag-n-bg); color: var(--c-tag-n-text); }
+.t-p { background: var(--c-tag-p-bg); color: var(--c-tag-p-text); }
+
+/* Tags de tipo de cadastro (mini-chips ao lado dos nomes) */
+.cad-chip {
+  display: inline-flex; align-items: center;
+  width: 16px; height: 16px;
+  font-size: 8px; font-weight: 700;
+  border-radius: 3px;
+  justify-content: center;
+  cursor: help;
+}
+.cad-l { background: hsl(205,80%,90%); color: hsl(205,70%,35%); }   /* Liso */
+.cad-a { background: hsl(33,80%,88%); color: hsl(32,74%,32%); }    /* Artesanal */
+.cad-p { background: hsl(245,40%,90%); color: hsl(245,40%,35%); }  /* PA */
+.cad-f { background: hsl(162,55%,88%); color: hsl(164,75%,25%); }  /* Faccionado */
+.cad-b { background: hsl(120,40%,88%); color: hsl(120,40%,25%); }  /* Beneficiado */
+.cad-i { background: hsl(7,55%,90%); color: hsl(5,78%,38%); }      /* Importado */
+
+/* ════════════════════════════════════════════════════
+   LEGENDA
+════════════════════════════════════════════════════ */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 18px;
+  padding: 14px 18px;
+  background: var(--c-bg-page);
+  border-bottom: 1px solid var(--c-border-card);
+  font-size: var(--text-xxus);
+}
+.legend-group {
+  display: flex; align-items: center; gap: 8px;
+}
+.legend-lbl {
+  font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--c-support); margin-right: 4px;
+}
+.legend-item {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--c-secondary);
+}
+
+/* ════════════════════════════════════════════════════
+   PARTICIPANTES — sidebar de roster
+════════════════════════════════════════════════════ */
+.roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0;
+}
+.roster-card {
+  padding: 14px 16px;
+  border-right: 1px solid var(--c-border-sub);
+  border-bottom: 1px solid var(--c-border-sub);
+}
+.roster-card:last-child { border-right: none; }
+.roster-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.roster-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--c-bg-brand); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: var(--text-xus); font-weight: 700;
+  flex-shrink: 0;
+}
+.roster-info { flex: 1; min-width: 0; }
+.roster-name {
+  font-size: var(--text-us); font-weight: 700; color: var(--c-primary);
+  line-height: 1.2; margin-bottom: 2px;
+}
+.roster-role {
+  font-size: var(--text-xxus); color: var(--c-support);
+  line-height: 1.3;
+}
+.roster-meta {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin-top: 6px;
+}
+.roster-nucleo {
+  font-size: var(--text-xxus); color: var(--c-secondary);
+  font-style: italic;
+}
+.roster-cadastros {
+  display: flex; gap: 3px;
+}
+
+/* Card "Adicionar participante" do roster */
+.roster-add {
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; background: var(--c-bg-page);
+  transition: all .15s;
+  min-height: 100px;
+}
+.roster-add:hover {
+  background: #fff; border-color: var(--c-primary);
+}
+.roster-add-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: var(--c-support); font-size: var(--text-xus); font-weight: 500;
+  text-align: center; padding: 12px;
+  transition: color .12s;
+}
+.roster-add:hover .roster-add-inner { color: var(--c-primary); }
+.roster-add-inner i {
+  font-size: 24px; opacity: .5;
+  transition: opacity .12s;
+}
+.roster-add:hover .roster-add-inner i { opacity: 1; }
+
+/* ════════════════════════════════════════════════════
+   EDITABLE — visual sutil
+════════════════════════════════════════════════════ */
+[contenteditable="true"] { outline: none; }
+[contenteditable="true"]:hover {
+  background: hsl(50, 90%, 96%);
+  box-shadow: 0 0 0 2px hsl(50, 90%, 88%);
+  border-radius: 2px;
+}
+[contenteditable="true"]:focus {
+  background: hsl(50, 100%, 95%);
+  box-shadow: 0 0 0 2px hsl(50, 90%, 70%);
+  border-radius: 2px;
+}
+
+/* ════════════════════════════════════════════════════
+   DELETE BUTTONS + TAG EDITOR + UNDO TOAST
+════════════════════════════════════════════════════ */
+/* Botão X pra excluir cards e pessoas */
+.del-btn {
+  position: absolute;
+  top: 6px; right: 6px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.04);
+  border: none;
+  color: var(--c-support);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  font-size: 11px; line-height: 1;
+  transition: all .12s;
+  z-index: 2;
+}
+.del-btn:hover {
+  background: var(--c-neg-line);
+  color: #fff;
+}
+.del-btn i { font-size: 10px; }
+
+/* Item card precisa ser relative pro botão X */
+.item-card { position: relative; }
+.item-card .del-btn { top: 8px; right: 8px; }
+
+/* Chip de pessoa: botão X menor */
+.person-chip { position: relative; padding-right: 24px; }
+.person-chip .del-btn { top: 50%; right: 4px; transform: translateY(-50%); width: 16px; height: 16px; }
+.person-chip .del-btn i { font-size: 9px; }
+
+/* Roster card: botão X */
+.roster-card { position: relative; }
+.roster-card .del-btn { top: 8px; right: 8px; }
+.roster-add .del-btn { display: none !important; } /* nunca no botão "adicionar" */
+
+/* Tag clicável */
+.tag.editable {
+  cursor: pointer;
+  transition: all .12s;
+}
+.tag.editable:hover {
+  filter: brightness(.95);
+  box-shadow: 0 0 0 2px rgba(0,0,0,.08);
+}
+
+/* Popover de edição de tag */
+.tag-pop {
+  position: absolute; z-index: 250;
+  background: #fff;
+  border: 1px solid var(--c-border-card);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  padding: 12px;
+  min-width: 220px;
+}
+.tag-pop-label {
+  font-size: var(--text-xxus); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em;
+  color: var(--c-support); margin-bottom: 6px;
+}
+.tag-pop-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font); font-size: var(--text-xus);
+  color: var(--c-primary); background: #fff;
+  margin-bottom: 10px;
+}
+.tag-pop-input:focus { outline: none; border-color: var(--c-primary); }
+.tag-pop-colors {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px;
+}
+.tag-pop-color {
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em;
+  transition: all .12s;
+}
+.tag-pop-color:hover { transform: scale(1.08); }
+.tag-pop-color.selected { border-color: var(--c-primary); }
+.tag-pop-actions {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 6px; padding-top: 8px;
+  border-top: 1px solid var(--c-border-sub);
+}
+.tag-pop-del {
+  font-size: var(--text-xxus); font-weight: 500;
+  color: var(--c-neg-text); background: none; border: none;
+  cursor: pointer; padding: 4px 6px;
+}
+.tag-pop-del:hover { text-decoration: underline; }
+.tag-pop-save {
+  font-size: var(--text-xxus); font-weight: 700;
+  color: #fff; background: var(--c-primary);
+  border: none; padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.tag-pop-save:hover { background: #000; }
+
+/* Botão de adicionar tag */
+.tag-add {
+  display: inline-flex; align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  border: 1px dashed var(--c-border);
+  color: var(--c-support);
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em;
+  cursor: pointer;
+  transition: all .12s;
+}
+.tag-add:hover { color: var(--c-primary); border-color: var(--c-primary); border-style: solid; }
+
+/* Toast de desfazer */
+.undo-toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--c-primary);
+  color: #fff;
+  padding: 10px 14px 10px 16px;
+  border-radius: var(--radius-md);
+  display: flex; align-items: center; gap: 14px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  z-index: 300;
+  opacity: 0;
+  transition: opacity .25s, transform .25s;
+  font-size: var(--text-xus);
+}
+.undo-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.undo-toast-msg { color: #fff; }
+.undo-toast-btn {
+  font-family: var(--font); font-size: var(--text-xus); font-weight: 700;
+  background: rgba(255,255,255,.15);
+  color: #fff; border: none;
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background .12s;
+}
+.undo-toast-btn:hover { background: rgba(255,255,255,.28); }
+.undo-toast-timer {
+  width: 28px; height: 28px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: var(--text-xxus); font-weight: 700;
+  color: rgba(255,255,255,.6);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print friendly */
+@media print {
+  .del-btn, .tag-add, .undo-toast { display: none !important; }
+}
+
+/* ════════════════════════════════════════════════════
+   MODAL — adicionar participante
+════════════════════════════════════════════════════ */
+.modal-bg {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4);
+  display: none; align-items: center; justify-content: center;
+  z-index: 200;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: #fff; border-radius: var(--radius-md);
+  width: min(440px, 90vw); padding: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,.2);
+}
+.modal-title {
+  font-size: var(--text-us); font-weight: 700; color: var(--c-primary);
+  margin-bottom: 4px;
+}
+.modal-sub {
+  font-size: var(--text-xus); color: var(--c-secondary); margin-bottom: 18px;
+}
+.modal-field { margin-bottom: 12px; }
+.modal-field label {
+  display: block; font-size: var(--text-xxus); font-weight: 700;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--c-support);
+  margin-bottom: 4px;
+}
+.modal-field input, .modal-field select {
+  width: 100%; padding: 8px 10px;
+  border: 1px solid var(--c-border); border-radius: var(--radius-sm);
+  font-family: var(--font); font-size: var(--text-xus); color: var(--c-primary);
+  background: #fff;
+}
+.modal-field input:focus, .modal-field select:focus {
+  outline: none; border-color: var(--c-primary);
+}
+.modal-cads {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;
+}
+.modal-cad-opt {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--c-border); border-radius: var(--radius-pill);
+  font-size: var(--text-xxus); font-weight: 500; color: var(--c-secondary);
+  cursor: pointer; user-select: none;
+}
+.modal-cad-opt input { display: none; }
+.modal-cad-opt.on {
+  border-color: var(--c-primary); background: var(--c-bg-page);
+  color: var(--c-primary); font-weight: 700;
+}
+.modal-actions {
+  display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px;
+}
+.btn {
+  font-family: var(--font); font-size: var(--text-xus); font-weight: 500;
+  padding: 8px 14px; border-radius: var(--radius-sm);
+  border: 1px solid transparent; cursor: pointer;
+  transition: all .12s;
+}
+.btn-ghost { background: transparent; color: var(--c-secondary); border-color: var(--c-border); }
+.btn-ghost:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.btn-primary { background: var(--c-primary); color: #fff; }
+.btn-primary:hover { background: #000; }
+
+/* ════════════════════════════════════════════════════
+   NOTA DE EDIÇÃO
+════════════════════════════════════════════════════ */
+.edit-note {
+  background: var(--c-info-bg);
+  border-left: 3px solid var(--c-info-line);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: var(--text-xus);
+  color: var(--c-info-text);
+}
+.edit-note strong { font-weight: 700; }
+.edit-note kbd {
+  background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 3px;
+  font-family: monospace; font-size: 11px;
+}
+
+/* Print friendly */
+@media print {
+  .site-header, .hdr-actions, .add-person, .add-card, .modal-bg, .edit-note { display: none !important; }
+  body { background: #fff; }
+  .cs, .pack-col, .item-card, .roster-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════ HEADER ════════════════════════════ -->
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <span class="brand-name">Cadastro Digital 3.0</span>
+      <span class="brand-dot">·</span>
+      <span class="brand-sub">Plano de rollout · FARM BR</span>
+    </div>
+    <div class="hdr-actions">
+      <button class="hdr-btn" onclick="toggleEditNote()" title="Mostrar instruções de edição"><i class="ph ph-question"></i></button>
+      <button class="hdr-btn" onclick="saveLocal()"><i class="ph ph-floppy-disk"></i> Salvar</button>
+      <button class="hdr-btn" onclick="window.print()"><i class="ph ph-printer"></i> Imprimir</button>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════ HERO ════════════════════════════ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">AI-27 · Junho 2026</div>
+    <h1 class="hero-title" contenteditable="true">+Cadastro 3.0 FARM Brasil</h1>
+    <p class="hero-sub" contenteditable="true">Plano de entregas para a virada do Cadastro 2.0 → 3.0 nos núcleos FARM BR.</p>
+
+    <div class="hero-stats">
+      <div>
+        <span class="hero-stat-num" id="stat-dias">8</span>
+        <span class="hero-stat-lbl">Dias presenciais</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" id="stat-entregues">1</span>
+        <span class="hero-stat-lbl">Itens concluídos</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" id="stat-total">11</span>
+        <span class="hero-stat-lbl">Itens no plano</span>
+      </div>
+      <div>
+        <span class="hero-stat-num" id="stat-pacotes">5</span>
+        <span class="hero-stat-lbl">Pacotes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════ BODY ════════════════════════════ -->
+<div class="page-body">
+  <div class="container">
+
+    <div class="edit-note" id="editNote" style="display: none;">
+      <strong>Como editar:</strong>
+      Clique em qualquer texto pra editar ·
+      Clique no <kbd>☐</kbd> pra marcar feito ·
+      Arraste cards e pessoas entre colunas ·
+      Clique em <kbd>+</kbd> pra adicionar
+    </div>
+
+    <!-- ════════════════════════════ AGENDA PRESENCIAL ════════════════════════════ -->
+    <section class="cs">
+      <div class="cs-hdr">
+        <div class="cs-hdr-left">
+          <span class="cs-label">Agenda presencial</span>
+          <span class="cs-count">8 dias · 02/06 a 12/06</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-group">
+          <span class="legend-lbl">Modo</span>
+          <span class="legend-item"><span class="tl-mode-badge solo">Solo</span> Leylane sozinha</span>
+          <span class="legend-item"><span class="tl-mode-badge duo">Duo</span> Leylane + Cesar</span>
+          <span class="legend-item"><span class="tl-mode-badge week">Semana</span> Time alternado</span>
+        </div>
+      </div>
+
+      <div class="tl-wrap">
+        <div class="tl-track" id="timeline">
+
+          <div class="tl-item next">
+            <div class="tl-date" contenteditable="true">02/06/2026 — Terça-feira <span class="tl-mode-badge solo">Solo</span></div>
+            <div class="tl-day" contenteditable="true">Sessão inicial · primeiros núcleos</div>
+            <div class="tl-people" data-day="02-06">
+              <div class="person-chip" draggable="true">
+                <span class="person-avatar">LM</span>
+                <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+              </div>
+              <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar quem participa</button>
+            </div>
+          </div>
+
+          <div class="tl-item next">
+            <div class="tl-date" contenteditable="true">03/06/2026 — Quarta-feira <span class="tl-mode-badge solo">Solo</span></div>
+            <div class="tl-day" contenteditable="true">Continuação · núcleos alternados</div>
+            <div class="tl-people" data-day="03-06">
+              <div class="person-chip" draggable="true">
+                <span class="person-avatar">LM</span>
+                <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+              </div>
+              <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar quem participa</button>
+            </div>
+          </div>
+
+          <div class="tl-item next">
+            <div class="tl-date" contenteditable="true">05/06/2026 — Sexta-feira <span class="tl-mode-badge solo">Solo</span></div>
+            <div class="tl-day" contenteditable="true">Sessão de fechamento da semana</div>
+            <div class="tl-people" data-day="05-06">
+              <div class="person-chip" draggable="true">
+                <span class="person-avatar">LM</span>
+                <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+              </div>
+              <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar quem participa</button>
+            </div>
+          </div>
+
+          <div class="tl-item range">
+            <div class="tl-date" contenteditable="true">08/06 a 12/06 — Semana de imersão <span class="tl-mode-badge week">Semana</span></div>
+            <div class="tl-day" contenteditable="true">Leylane + Cesar presenciais a semana inteira · participantes alternados por dia</div>
+
+            <!-- Sub-dias da semana -->
+            <div style="margin-left: 12px; padding: 8px 0 4px; border-left: 2px dotted var(--c-border-card); padding-left: 14px;">
+
+              <div style="margin: 8px 0;">
+                <div style="font-size: var(--text-xus); font-weight: 700; color: var(--c-secondary); margin-bottom: 4px;" contenteditable="true">08/06 · Segunda</div>
+                <div class="tl-people" data-day="08-06">
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar">LM</span>
+                    <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+                  </div>
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar" style="background: hsl(245,40%,40%);">CR</span>
+                    <span><span class="person-name">Cesar</span> <span class="person-role">· PO Atendimento</span></span>
+                  </div>
+                  <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar</button>
+                </div>
+              </div>
+
+              <div style="margin: 8px 0;">
+                <div style="font-size: var(--text-xus); font-weight: 700; color: var(--c-secondary); margin-bottom: 4px;" contenteditable="true">09/06 · Terça</div>
+                <div class="tl-people" data-day="09-06">
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar">LM</span>
+                    <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+                  </div>
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar" style="background: hsl(245,40%,40%);">CR</span>
+                    <span><span class="person-name">Cesar</span> <span class="person-role">· PO Atendimento</span></span>
+                  </div>
+                  <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar</button>
+                </div>
+              </div>
+
+              <div style="margin: 8px 0;">
+                <div style="font-size: var(--text-xus); font-weight: 700; color: var(--c-secondary); margin-bottom: 4px;" contenteditable="true">10/06 · Quarta</div>
+                <div class="tl-people" data-day="10-06">
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar">LM</span>
+                    <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+                  </div>
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar" style="background: hsl(245,40%,40%);">CR</span>
+                    <span><span class="person-name">Cesar</span> <span class="person-role">· PO Atendimento</span></span>
+                  </div>
+                  <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar</button>
+                </div>
+              </div>
+
+              <div style="margin: 8px 0;">
+                <div style="font-size: var(--text-xus); font-weight: 700; color: var(--c-secondary); margin-bottom: 4px;" contenteditable="true">11/06 · Quinta</div>
+                <div class="tl-people" data-day="11-06">
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar">LM</span>
+                    <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+                  </div>
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar" style="background: hsl(245,40%,40%);">CR</span>
+                    <span><span class="person-name">Cesar</span> <span class="person-role">· PO Atendimento</span></span>
+                  </div>
+                  <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar</button>
+                </div>
+              </div>
+
+              <div style="margin: 8px 0;">
+                <div style="font-size: var(--text-xus); font-weight: 700; color: var(--c-secondary); margin-bottom: 4px;" contenteditable="true">12/06 · Sexta</div>
+                <div class="tl-people" data-day="12-06">
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar">LM</span>
+                    <span><span class="person-name">Leylane Matta</span> <span class="person-role">· PO Cadastro</span></span>
+                  </div>
+                  <div class="person-chip" draggable="true">
+                    <span class="person-avatar" style="background: hsl(245,40%,40%);">CR</span>
+                    <span><span class="person-name">Cesar</span> <span class="person-role">· PO Atendimento</span></span>
+                  </div>
+                  <button class="add-person" onclick="openAddPerson(this)"><i class="ph ph-plus"></i> Adicionar</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════ ROSTER DE PARTICIPANTES ════════════════════════════ -->
+    <section class="cs">
+      <div class="cs-hdr">
+        <div class="cs-hdr-left">
+          <span class="cs-label">Participantes mapeados</span>
+          <span class="cs-count" id="roster-count">6 pessoas · time interno</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-group">
+          <span class="legend-lbl">Tipo de cadastro</span>
+          <span class="legend-item"><span class="cad-chip cad-l">L</span> Liso</span>
+          <span class="legend-item"><span class="cad-chip cad-a">A</span> Artesanal</span>
+          <span class="legend-item"><span class="cad-chip cad-p">P</span> PA (Produto Acabado)</span>
+          <span class="legend-item"><span class="cad-chip cad-f">F</span> Faccionado</span>
+          <span class="legend-item"><span class="cad-chip cad-b">B</span> Beneficiado</span>
+          <span class="legend-item"><span class="cad-chip cad-i">I</span> Importado</span>
+        </div>
+      </div>
+
+      <div class="roster" id="roster">
+
+        <!-- Tribo Estilo -->
+        <div class="roster-card">
+          <div class="roster-top">
+            <div class="roster-avatar">LM</div>
+            <div class="roster-info">
+              <div class="roster-name" contenteditable="true">Leylane Matta</div>
+              <div class="roster-role" contenteditable="true">PO Cadastro</div>
+            </div>
+          </div>
+          <div class="roster-meta">
+            <span class="roster-nucleo" contenteditable="true">Tribo Estilo · anfitriã do rollout</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-top">
+            <div class="roster-avatar" style="background: hsl(245,40%,40%);">CM</div>
+            <div class="roster-info">
+              <div class="roster-name" contenteditable="true">Cesar Menezes</div>
+              <div class="roster-role" contenteditable="true">PO Atendimento</div>
+            </div>
+          </div>
+          <div class="roster-meta">
+            <span class="roster-nucleo" contenteditable="true">Tribo Estilo · suporte semana 08-12/06</span>
+          </div>
+        </div>
+
+        <!-- Performance FARM BR -->
+        <div class="roster-card">
+          <div class="roster-top">
+            <div class="roster-avatar" style="background: hsl(205,67%,42%);">GM</div>
+            <div class="roster-info">
+              <div class="roster-name" contenteditable="true">Geovanni Mesquita</div>
+              <div class="roster-role" contenteditable="true">Performance FARM BR</div>
+            </div>
+          </div>
+          <div class="roster-meta">
+            <span class="roster-nucleo" contenteditable="true">Vistas · gestão de coleção</span>
+          </div>
+        </div>
+
+        <!-- Labs -->
+        <div class="roster-card">
+          <div class="roster-top">
+            <div class="roster-avatar" style="background: hsl(162,75%,28%);">GD</div>
+            <div class="roster-info">
+              <div class="roster-name" contenteditable="true">Gleyce Dutra</div>
+              <div class="roster-role" contenteditable="true">Labs</div>
+            </div>
+          </div>
+          <div class="roster-meta">
+            <span class="roster-nucleo" contenteditable="true">PM Cadastro 3.0</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-top">
+            <div class="roster-avatar" style="background: hsl(162,75%,28%);">JA</div>
+            <div class="roster-info">
+              <div class="roster-name" contenteditable="true">João Almeida</div>
+              <div class="roster-role" contenteditable="true">Labs</div>
+            </div>
+          </div>
+          <div class="roster-meta">
+            <span class="roster-nucleo" contenteditable="true">Engenharia</span>
+          </div>
+        </div>
+
+        <div class="roster-card">
+          <div class="roster-top">
+            <div class="roster-avatar" style="background: hsl(162,75%,28%);">TV</div>
+            <div class="roster-info">
+              <div class="roster-name" contenteditable="true">Thainá Vanelli</div>
+              <div class="roster-role" contenteditable="true">Design Labs</div>
+            </div>
+          </div>
+          <div class="roster-meta">
+            <span class="roster-nucleo" contenteditable="true">Product Design</span>
+          </div>
+        </div>
+
+        <!-- Card de adicionar nova pessoa -->
+        <div class="roster-card roster-add" onclick="openAddPersonRoster()">
+          <div class="roster-add-inner">
+            <i class="ph ph-plus"></i>
+            <span>Adicionar participante</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ════════════════════════════ ENTREGAS POR PACOTE ════════════════════════════ -->
+    <section class="cs">
+      <div class="cs-hdr">
+        <div class="cs-hdr-left">
+          <span class="cs-label">Entregas</span>
+          <span class="cs-count">5 pacotes · arrastar entre colunas</span>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-group">
+          <span class="legend-lbl">Status</span>
+          <span class="legend-item"><span class="tag t-g">Em produção</span> já entregue</span>
+          <span class="legend-item"><span class="tag t-b">Entrega 01/06</span> ou 12/06 — data alvo</span>
+          <span class="legend-item"><span class="tag t-a">Processo</span> processo / treinamento</span>
+          <span class="legend-item"><span class="tag t-r">Bug</span> correção crítica</span>
+          <span class="legend-item"><span class="tag t-n">Labs</span> responsável</span>
+        </div>
+      </div>
+
+      <div class="pack-grid" id="packGrid">
+
+        <!-- Pacote 01: Cores e Materiais -->
+        <div class="pack-col" data-pack="cores-materiais">
+          <div class="pack-hdr">
+            <div class="pack-hdr-top">
+              <span class="pack-num">Pacote 01</span>
+              <span class="pack-count">7 itens</span>
+            </div>
+            <div class="pack-title" contenteditable="true">Cores e Materiais</div>
+          </div>
+          <div class="pack-items">
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">C1</span>
+                <span class="item-title" contenteditable="true">Lisos e artesanais: puxar cores da tabela CORES_BASICAS</span>
+              </div>
+              <div class="item-meta"><span class="tag t-b">Entrega 01/06</span> <span class="tag t-n">Labs</span></div>
+            </div>
+
+            <div class="item-card done" draggable="true">
+              <div class="item-top">
+                <span class="item-check checked" onclick="toggleCheck(this)"></span>
+                <span class="item-id">C2</span>
+                <span class="item-title" contenteditable="true">Artesanais e demais soluções: continuar olhando para MATERIAIS_CORES (todas as cores, independente da marca)</span>
+              </div>
+              <div class="item-meta"><span class="tag t-g">Em produção</span></div>
+            </div>
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">C3</span>
+                <span class="item-title" contenteditable="true">Labs listar cores básicas das últimas 8 coleções → lista de códigos pro Geovanni Mesquita</span>
+              </div>
+              <div class="item-meta"><span class="tag t-b">Antes de 02/06</span> <span class="tag t-n">Labs</span></div>
+            </div>
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">C4</span>
+                <span class="item-title" contenteditable="true">Cor não existe em CORES_BASICAS → abrir chamado pro time Linx cadastrar</span>
+              </div>
+              <div class="item-meta"><span class="tag t-a">Processo</span> <span class="tag t-n">Assistentes</span></div>
+            </div>
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">C5</span>
+                <span class="item-title" contenteditable="true">Orientar assistentes: buscar cores básicas no Linx (não cores de produtos já cadastrados)</span>
+              </div>
+              <div class="item-meta"><span class="tag t-a">Treinamento</span></div>
+            </div>
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">C6</span>
+                <span class="item-title" contenteditable="true">Bloquear edição da descrição da cor pela assistente</span>
+              </div>
+              <div class="item-meta"><span class="tag t-b">Rollout</span> <span class="tag t-n">Labs</span></div>
+            </div>
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">M1</span>
+                <span class="item-title" contenteditable="true">Materiais: validar se faltam alguns antes do cadastro começar (todos do Linx já vêm)</span>
+              </div>
+              <div class="item-meta"><span class="tag t-b">Antes de 02/06</span> <span class="tag t-n">Validar</span></div>
+            </div>
+
+            <button class="add-card" onclick="addItem(this)"><i class="ph ph-plus"></i> Adicionar item</button>
+          </div>
+        </div>
+
+        <!-- Pacote 02: Usabilidade -->
+        <div class="pack-col" data-pack="usabilidade">
+          <div class="pack-hdr">
+            <div class="pack-hdr-top">
+              <span class="pack-num">Pacote 02</span>
+              <span class="pack-count">2 itens</span>
+            </div>
+            <div class="pack-title" contenteditable="true">Usabilidade</div>
+          </div>
+          <div class="pack-items">
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">U1</span>
+                <span class="item-title" contenteditable="true">Modal de exportação sempre visível (mesmo que o usuário feche a tela)</span>
+              </div>
+              <div class="item-meta"><span class="tag t-b">Rollout</span></div>
+            </div>
+
+            <div class="item-card" draggable="true">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">U2</span>
+                <span class="item-title" contenteditable="true">Garantir exportação de produtos cancelados — jornada sendo refeita</span>
+              </div>
+              <div class="item-meta"><span class="tag t-b">Entrega 12/06</span> <span class="tag t-n">Junto com cadastro</span></div>
+            </div>
+
+            <button class="add-card" onclick="addItem(this)"><i class="ph ph-plus"></i> Adicionar item</button>
+          </div>
+        </div>
+
+        <!-- Pacote 03: Integração Linx -->
+        <div class="pack-col" data-pack="linx">
+          <div class="pack-hdr">
+            <div class="pack-hdr-top">
+              <span class="pack-num">Pacote 03</span>
+              <span class="pack-count">0 itens</span>
+            </div>
+            <div class="pack-title" contenteditable="true">Integração Linx</div>
+          </div>
+          <div class="pack-items">
+
+            <button class="add-card" onclick="addItem(this)"><i class="ph ph-plus"></i> Adicionar item</button>
+          </div>
+        </div>
+
+        <!-- Pacote 04: Melhorias -->
+        <div class="pack-col" data-pack="melhorias">
+          <div class="pack-hdr">
+            <div class="pack-hdr-top">
+              <span class="pack-num">Pacote 04</span>
+              <span class="pack-count">0 itens</span>
+            </div>
+            <div class="pack-title" contenteditable="true">Melhorias</div>
+          </div>
+          <div class="pack-items">
+
+            <button class="add-card" onclick="addItem(this)"><i class="ph ph-plus"></i> Adicionar item</button>
+          </div>
+        </div>
+
+        <!-- Pacote 05: Bugs -->
+        <div class="pack-col" data-pack="bugs">
+          <div class="pack-hdr">
+            <div class="pack-hdr-top">
+              <span class="pack-num" style="color: var(--c-neg-text);">Pacote 05</span>
+              <span class="pack-count">2 itens</span>
+            </div>
+            <div class="pack-title" contenteditable="true">Bugs</div>
+          </div>
+          <div class="pack-items">
+
+            <div class="item-card" draggable="true" style="border-left: 3px solid var(--c-neg-line);">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">B1</span>
+                <span class="item-title" contenteditable="true">Home: rever responsividade que não está funcionando</span>
+              </div>
+              <div class="item-meta"><span class="tag t-r">Bug</span> <span class="tag t-n">Rollout</span></div>
+            </div>
+
+            <div class="item-card" draggable="true" style="border-left: 3px solid var(--c-neg-line);">
+              <div class="item-top">
+                <span class="item-check" onclick="toggleCheck(this)"></span>
+                <span class="item-id">B2</span>
+                <span class="item-title" contenteditable="true">Home: garantir que os big numbers estão funcionando</span>
+              </div>
+              <div class="item-meta"><span class="tag t-r">Bug</span> <span class="tag t-n">Rollout</span></div>
+            </div>
+
+            <button class="add-card" onclick="addItem(this)"><i class="ph ph-plus"></i> Adicionar item</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════ MODAL Adicionar Pessoa ════════════════════════════ -->
+<div class="modal-bg" id="modalPerson">
+  <div class="modal">
+    <div class="modal-title">Adicionar participante</div>
+    <div class="modal-sub">A pessoa será inserida no dia selecionado</div>
+
+    <div class="modal-field">
+      <label>Nome</label>
+      <input id="mpName" type="text" placeholder="Ex: Ana Barbosa">
+    </div>
+    <div class="modal-field">
+      <label>Função / Núcleo</label>
+      <input id="mpRole" type="text" placeholder="Ex: Assistente de Estilo · Praia">
+    </div>
+    <div class="modal-field">
+      <label>Tipos de cadastro que faz</label>
+      <div class="modal-cads" id="mpCads">
+        <label class="modal-cad-opt"><input type="checkbox" value="l"><span class="cad-chip cad-l">L</span> Liso</label>
+        <label class="modal-cad-opt"><input type="checkbox" value="a"><span class="cad-chip cad-a">A</span> Artesanal</label>
+        <label class="modal-cad-opt"><input type="checkbox" value="p"><span class="cad-chip cad-p">P</span> PA</label>
+        <label class="modal-cad-opt"><input type="checkbox" value="f"><span class="cad-chip cad-f">F</span> Faccionado</label>
+        <label class="modal-cad-opt"><input type="checkbox" value="b"><span class="cad-chip cad-b">B</span> Beneficiado</label>
+        <label class="modal-cad-opt"><input type="checkbox" value="i"><span class="cad-chip cad-i">I</span> Importado</label>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="addPerson()">Adicionar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════════════════
+// TOGGLE Edit Note (instruções de edição)
+// ════════════════════════════════════════════════════
+function toggleEditNote() {
+  const note = document.getElementById('editNote');
+  note.style.display = note.style.display === 'none' ? 'block' : 'none';
+}
+
+// ════════════════════════════════════════════════════
+// STATE: contexto de adicionar pessoa (agenda ou roster)
+// ════════════════════════════════════════════════════
+let activeDayContainer = null;
+let activeMode = 'agenda'; // 'agenda' ou 'roster'
+
+// ════════════════════════════════════════════════════
+// CHECKBOX dos itens
+// ════════════════════════════════════════════════════
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  const card = el.closest('.item-card');
+  card.classList.toggle('done', el.classList.contains('checked'));
+  updateStats();
+}
+
+function updateStats() {
+  const all = document.querySelectorAll('.item-card');
+  const done = document.querySelectorAll('.item-check.checked');
+  document.getElementById('stat-entregues').textContent = done.length;
+  document.getElementById('stat-total').textContent = all.length;
+}
+
+// ════════════════════════════════════════════════════
+// MODAL Adicionar Pessoa — Agenda
+// ════════════════════════════════════════════════════
+function openAddPerson(btn) {
+  activeMode = 'agenda';
+  activeDayContainer = btn.parentElement;
+  resetModal();
+  document.getElementById('modalPerson').classList.add('open');
+  setTimeout(() => document.getElementById('mpName').focus(), 50);
+}
+
+// ════════════════════════════════════════════════════
+// MODAL Adicionar Pessoa — Roster
+// ════════════════════════════════════════════════════
+function openAddPersonRoster() {
+  activeMode = 'roster';
+  activeDayContainer = null;
+  resetModal();
+  document.getElementById('modalPerson').classList.add('open');
+  setTimeout(() => document.getElementById('mpName').focus(), 50);
+}
+
+function resetModal() {
+  document.getElementById('mpName').value = '';
+  document.getElementById('mpRole').value = '';
+  document.querySelectorAll('#mpCads input').forEach(i => i.checked = false);
+  document.querySelectorAll('.modal-cad-opt').forEach(o => o.classList.remove('on'));
+}
+
+function closeModal() {
+  document.getElementById('modalPerson').classList.remove('open');
+  activeDayContainer = null;
+}
+
+document.querySelectorAll('.modal-cad-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const input = opt.querySelector('input');
+    setTimeout(() => opt.classList.toggle('on', input.checked), 0);
+  });
+});
+
+function addPerson() {
+  const name = document.getElementById('mpName').value.trim();
+  const role = document.getElementById('mpRole').value.trim() || '—';
+  const cads = Array.from(document.querySelectorAll('#mpCads input:checked')).map(i => i.value);
+
+  if (!name) { closeModal(); return; }
+
+  const initials = name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+
+  // Modo Agenda: cria chip arrastável no dia
+  if (activeMode === 'agenda' && activeDayContainer) {
+    const chip = document.createElement('div');
+    chip.className = 'person-chip';
+    chip.draggable = true;
+
+    const cadChipsHtml = cads.length
+      ? `<span class="person-cadastros">${cads.map(c => `<span class="cad-chip cad-${c}">${c.toUpperCase()}</span>`).join('')}</span>`
+      : '';
+
+    chip.innerHTML = `
+      <span class="person-avatar">${initials}</span>
+      <span><span class="person-name">${name}</span> <span class="person-role">· ${role}</span></span>
+      ${cadChipsHtml}
+    `;
+
+    attachChipDrag(chip);
+    const addBtn = activeDayContainer.querySelector('.add-person');
+    activeDayContainer.insertBefore(chip, addBtn);
+  }
+
+  // Modo Roster: cria card no roster
+  if (activeMode === 'roster') {
+    const cadChipsHtml = cads.length
+      ? `<span class="roster-cadastros">${cads.map(c => `<span class="cad-chip cad-${c}" title="${cadName(c)}">${c.toUpperCase()}</span>`).join('')}</span>`
+      : '';
+
+    const card = document.createElement('div');
+    card.className = 'roster-card';
+    card.innerHTML = `
+      <div class="roster-top">
+        <div class="roster-avatar">${initials}</div>
+        <div class="roster-info">
+          <div class="roster-name" contenteditable="true">${name}</div>
+          <div class="roster-role" contenteditable="true">${role}</div>
+        </div>
+      </div>
+      <div class="roster-meta">
+        <span class="roster-nucleo" contenteditable="true">—</span>
+        ${cadChipsHtml}
+      </div>
+    `;
+
+    const addCard = document.querySelector('.roster-add');
+    addCard.parentNode.insertBefore(card, addCard);
+
+    // Atualizar contador
+    const total = document.querySelectorAll('.roster-card:not(.roster-add)').length;
+    document.getElementById('roster-count').textContent = `${total} pessoas`;
+  }
+
+  closeModal();
+}
+
+function cadName(c) {
+  return { l: 'Liso', a: 'Artesanal', p: 'PA', f: 'Faccionado', b: 'Beneficiado', i: 'Importado' }[c] || c;
+}
+
+// ════════════════════════════════════════════════════
+// ADICIONAR CARD DE ITEM
+// ════════════════════════════════════════════════════
+function addItem(btn) {
+  const id = '#' + String(Math.floor(Math.random() * 90) + 30);
+  const card = document.createElement('div');
+  card.className = 'item-card';
+  card.draggable = true;
+  card.innerHTML = `
+    <div class="item-top">
+      <span class="item-check" onclick="toggleCheck(this)"></span>
+      <span class="item-id">${id}</span>
+      <span class="item-title" contenteditable="true">Novo item</span>
+    </div>
+    <div class="item-meta"><span class="tag t-n">Backlog</span></div>
+  `;
+  attachCardDrag(card);
+  btn.parentElement.insertBefore(card, btn);
+
+  // Foco no título pra editar
+  setTimeout(() => {
+    const title = card.querySelector('.item-title');
+    title.focus();
+    document.execCommand('selectAll', false, null);
+  }, 50);
+
+  updateStats();
+}
+
+// ════════════════════════════════════════════════════
+// DRAG AND DROP — Cards entre colunas
+// ════════════════════════════════════════════════════
+function attachCardDrag(card) {
+  card.addEventListener('dragstart', e => {
+    card.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', 'card');
+  });
+  card.addEventListener('dragend', () => {
+    card.classList.remove('dragging');
+    document.querySelectorAll('.pack-col').forEach(c => c.classList.remove('drag-over'));
+  });
+}
+
+document.querySelectorAll('.item-card').forEach(attachCardDrag);
+
+document.querySelectorAll('.pack-col').forEach(col => {
+  col.addEventListener('dragover', e => {
+    e.preventDefault();
+    const dragging = document.querySelector('.item-card.dragging');
+    if (!dragging) return;
+    col.classList.add('drag-over');
+
+    const items = col.querySelector('.pack-items');
+    const after = getDragAfterElement(items, e.clientY);
+    const addBtn = items.querySelector('.add-card');
+
+    if (after == null) {
+      items.insertBefore(dragging, addBtn);
+    } else {
+      items.insertBefore(dragging, after);
+    }
+  });
+
+  col.addEventListener('dragleave', e => {
+    if (!col.contains(e.relatedTarget)) col.classList.remove('drag-over');
+  });
+
+  col.addEventListener('drop', e => {
+    e.preventDefault();
+    col.classList.remove('drag-over');
+    updatePackCounts();
+  });
+});
+
+function getDragAfterElement(container, y) {
+  const draggables = [...container.querySelectorAll('.item-card:not(.dragging)')];
+  return draggables.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    if (offset < 0 && offset > closest.offset) {
+      return { offset, element: child };
+    }
+    return closest;
+  }, { offset: Number.NEGATIVE_INFINITY }).element;
+}
+
+function updatePackCounts() {
+  document.querySelectorAll('.pack-col').forEach(col => {
+    const n = col.querySelectorAll('.item-card').length;
+    const lbl = col.querySelector('.pack-count');
+    if (lbl) lbl.textContent = `${n} ${n === 1 ? 'item' : 'itens'}`;
+  });
+}
+
+// ════════════════════════════════════════════════════
+// DRAG AND DROP — Pessoas entre dias
+// ════════════════════════════════════════════════════
+function attachChipDrag(chip) {
+  chip.addEventListener('dragstart', e => {
+    chip.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', 'chip');
+  });
+  chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
+}
+
+document.querySelectorAll('.person-chip').forEach(attachChipDrag);
+
+document.querySelectorAll('.tl-people').forEach(zone => {
+  zone.addEventListener('dragover', e => {
+    const dragging = document.querySelector('.person-chip.dragging');
+    if (!dragging) return;
+    e.preventDefault();
+    const addBtn = zone.querySelector('.add-person');
+    zone.insertBefore(dragging, addBtn);
+  });
+});
+
+// ════════════════════════════════════════════════════
+// PERSISTÊNCIA LOCAL (snapshot rápido em memória)
+// ════════════════════════════════════════════════════
+function saveLocal() {
+  const note = document.createElement('div');
+  note.style.cssText = `
+    position: fixed; bottom: 24px; right: 24px; z-index: 300;
+    background: var(--c-primary); color: #fff; padding: 12px 18px;
+    border-radius: 6px; font-size: 13px; font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    opacity: 0; transition: opacity .2s;
+  `;
+  note.textContent = '✓ Estado atual mantido na sessão. Use Ctrl+S no navegador para salvar HTML.';
+  document.body.appendChild(note);
+  requestAnimationFrame(() => note.style.opacity = '1');
+  setTimeout(() => {
+    note.style.opacity = '0';
+    setTimeout(() => note.remove(), 250);
+  }, 3000);
+}
+
+// ════════════════════════════════════════════════════
+// UNDO TOAST — desfazer exclusão por 5 segundos
+// ════════════════════════════════════════════════════
+let undoTimer = null;
+let undoRestoreFn = null;
+
+function showUndoToast(label, restoreFn) {
+  // Limpa qualquer toast anterior pendente
+  if (undoTimer) {
+    clearInterval(undoTimer);
+    document.querySelectorAll('.undo-toast').forEach(t => t.remove());
+  }
+
+  const toast = document.createElement('div');
+  toast.className = 'undo-toast';
+  toast.innerHTML = `
+    <span class="undo-toast-msg">${label} excluído</span>
+    <button class="undo-toast-btn" onclick="undoDelete()">Desfazer</button>
+    <span class="undo-toast-timer">5s</span>
+  `;
+  document.body.appendChild(toast);
+
+  undoRestoreFn = restoreFn;
+
+  requestAnimationFrame(() => toast.classList.add('show'));
+
+  let segs = 5;
+  const timerEl = toast.querySelector('.undo-toast-timer');
+  undoTimer = setInterval(() => {
+    segs--;
+    if (timerEl) timerEl.textContent = segs + 's';
+    if (segs <= 0) {
+      clearInterval(undoTimer);
+      undoTimer = null;
+      undoRestoreFn = null;
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 250);
+    }
+  }, 1000);
+}
+
+function undoDelete() {
+  if (undoRestoreFn) undoRestoreFn();
+  if (undoTimer) clearInterval(undoTimer);
+  undoTimer = null;
+  undoRestoreFn = null;
+  document.querySelectorAll('.undo-toast').forEach(t => {
+    t.classList.remove('show');
+    setTimeout(() => t.remove(), 250);
+  });
+  updateStats();
+  updatePackCounts();
+  updateRosterCount();
+}
+
+// ════════════════════════════════════════════════════
+// EXCLUIR — cards, chips, roster
+// ════════════════════════════════════════════════════
+function deleteItemCard(btn, ev) {
+  ev.stopPropagation();
+  const card = btn.closest('.item-card');
+  const parent = card.parentNode;
+  const nextSibling = card.nextSibling;
+  const titulo = card.querySelector('.item-title')?.textContent.trim().slice(0, 40) || 'Card';
+
+  card.remove();
+  updateStats();
+  updatePackCounts();
+
+  showUndoToast(`"${titulo}"`, () => {
+    parent.insertBefore(card, nextSibling);
+  });
+}
+
+function deleteChip(btn, ev) {
+  ev.stopPropagation();
+  const chip = btn.closest('.person-chip');
+  const parent = chip.parentNode;
+  const nextSibling = chip.nextSibling;
+  const nome = chip.querySelector('.person-name')?.textContent.trim() || 'Pessoa';
+
+  chip.remove();
+
+  showUndoToast(`${nome}`, () => {
+    parent.insertBefore(chip, nextSibling);
+  });
+}
+
+function deleteRosterCard(btn, ev) {
+  ev.stopPropagation();
+  const card = btn.closest('.roster-card');
+  const parent = card.parentNode;
+  const nextSibling = card.nextSibling;
+  const nome = card.querySelector('.roster-name')?.textContent.trim() || 'Pessoa';
+
+  card.remove();
+  updateRosterCount();
+
+  showUndoToast(`${nome}`, () => {
+    parent.insertBefore(card, nextSibling);
+    updateRosterCount();
+  });
+}
+
+function updateRosterCount() {
+  const total = document.querySelectorAll('.roster-card:not(.roster-add)').length;
+  const el = document.getElementById('roster-count');
+  if (el) el.textContent = `${total} ${total === 1 ? 'pessoa' : 'pessoas'} · time interno`;
+}
+
+// ════════════════════════════════════════════════════
+// INJETAR BOTÕES X em todos os cards/chips existentes
+// ════════════════════════════════════════════════════
+function injectDeleteButtons() {
+  document.querySelectorAll('.item-card').forEach(card => {
+    if (card.querySelector('.del-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'del-btn';
+    btn.title = 'Excluir card';
+    btn.innerHTML = '<i class="ph ph-x"></i>';
+    btn.onclick = (e) => deleteItemCard(btn, e);
+    card.appendChild(btn);
+  });
+
+  document.querySelectorAll('.person-chip').forEach(chip => {
+    if (chip.querySelector('.del-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'del-btn';
+    btn.title = 'Remover do dia';
+    btn.innerHTML = '<i class="ph ph-x"></i>';
+    btn.onclick = (e) => deleteChip(btn, e);
+    chip.appendChild(btn);
+  });
+
+  document.querySelectorAll('.roster-card:not(.roster-add)').forEach(card => {
+    if (card.querySelector('.del-btn')) return;
+    const btn = document.createElement('button');
+    btn.className = 'del-btn';
+    btn.title = 'Remover participante';
+    btn.innerHTML = '<i class="ph ph-x"></i>';
+    btn.onclick = (e) => deleteRosterCard(btn, e);
+    card.appendChild(btn);
+  });
+}
+
+// ════════════════════════════════════════════════════
+// EDITOR DE TAGS — popover com cores predefinidas
+// ════════════════════════════════════════════════════
+const TAG_COLORS = [
+  { cls: 't-g', label: 'Verde', sample: 'Em produção' },
+  { cls: 't-b', label: 'Azul',  sample: 'Em andamento' },
+  { cls: 't-a', label: 'Laranja', sample: 'Atenção' },
+  { cls: 't-r', label: 'Vermelho', sample: 'Bug' },
+  { cls: 't-n', label: 'Cinza', sample: 'Neutra' },
+];
+
+let activeTagPop = null;
+let activeTagEl = null;
+
+function openTagEditor(tagEl, ev) {
+  ev.stopPropagation();
+  closeTagEditor();
+
+  activeTagEl = tagEl;
+  const currentCls = TAG_COLORS.find(c => tagEl.classList.contains(c.cls))?.cls || 't-n';
+  const currentText = tagEl.textContent.trim();
+
+  const pop = document.createElement('div');
+  pop.className = 'tag-pop';
+  pop.innerHTML = `
+    <div class="tag-pop-label">Texto da tag</div>
+    <input class="tag-pop-input" type="text" value="${currentText.replace(/"/g, '&quot;')}" maxlength="40">
+    <div class="tag-pop-label">Cor</div>
+    <div class="tag-pop-colors">
+      ${TAG_COLORS.map(c => `
+        <div class="tag-pop-color ${c.cls} ${c.cls === currentCls ? 'selected' : ''}"
+             data-cls="${c.cls}" title="${c.label}">${c.label}</div>
+      `).join('')}
+    </div>
+    <div class="tag-pop-actions">
+      <button class="tag-pop-del" onclick="deleteTag()">Excluir tag</button>
+      <button class="tag-pop-save" onclick="saveTag()">Aplicar</button>
+    </div>
+  `;
+
+  document.body.appendChild(pop);
+  activeTagPop = pop;
+
+  // Posicionar abaixo da tag (clamp ao viewport)
+  const rect = tagEl.getBoundingClientRect();
+  const popH = 220; const popW = 240;
+  let left = rect.left + window.scrollX;
+  let top = rect.bottom + window.scrollY + 6;
+  if (left + popW > window.innerWidth + window.scrollX - 12) {
+    left = window.innerWidth + window.scrollX - popW - 12;
+  }
+  if (rect.bottom + popH > window.innerHeight - 12) {
+    top = rect.top + window.scrollY - popH - 6;
+  }
+  pop.style.left = left + 'px';
+  pop.style.top = top + 'px';
+
+  // Trocar seleção de cor
+  pop.querySelectorAll('.tag-pop-color').forEach(c => {
+    c.addEventListener('click', () => {
+      pop.querySelectorAll('.tag-pop-color').forEach(x => x.classList.remove('selected'));
+      c.classList.add('selected');
+    });
+  });
+
+  // Foco no input
+  setTimeout(() => pop.querySelector('.tag-pop-input').focus(), 50);
+
+  // Enter salva
+  pop.querySelector('.tag-pop-input').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); saveTag(); }
+    if (e.key === 'Escape') { e.preventDefault(); closeTagEditor(); }
+  });
+}
+
+function saveTag() {
+  if (!activeTagPop || !activeTagEl) return;
+  const newText = activeTagPop.querySelector('.tag-pop-input').value.trim() || activeTagEl.textContent;
+  const selected = activeTagPop.querySelector('.tag-pop-color.selected');
+  const newCls = selected ? selected.dataset.cls : 't-n';
+
+  TAG_COLORS.forEach(c => activeTagEl.classList.remove(c.cls));
+  activeTagEl.classList.add(newCls);
+  activeTagEl.textContent = newText;
+
+  closeTagEditor();
+}
+
+function deleteTag() {
+  if (!activeTagEl) return;
+  const tagEl = activeTagEl;
+  const parent = tagEl.parentNode;
+  const next = tagEl.nextSibling;
+  const txt = tagEl.textContent.trim();
+  tagEl.remove();
+  closeTagEditor();
+  showUndoToast(`Tag "${txt}"`, () => {
+    parent.insertBefore(tagEl, next);
+  });
+}
+
+function closeTagEditor() {
+  if (activeTagPop) {
+    activeTagPop.remove();
+    activeTagPop = null;
+  }
+  activeTagEl = null;
+}
+
+// Fechar popover ao clicar fora
+document.addEventListener('mousedown', (e) => {
+  if (activeTagPop && !activeTagPop.contains(e.target) && !e.target.classList.contains('editable')) {
+    closeTagEditor();
+  }
+});
+
+// ════════════════════════════════════════════════════
+// MARCAR TODAS AS TAGS COMO EDITÁVEIS + INJETAR "+ Tag"
+// ════════════════════════════════════════════════════
+function setupTags() {
+  document.querySelectorAll('.item-meta .tag').forEach(tag => {
+    if (tag.classList.contains('editable')) return;
+    tag.classList.add('editable');
+    tag.title = 'Clique para editar';
+    tag.addEventListener('click', (e) => openTagEditor(tag, e));
+  });
+
+  document.querySelectorAll('.item-meta').forEach(meta => {
+    if (meta.querySelector('.tag-add')) return;
+    const btn = document.createElement('button');
+    btn.className = 'tag-add';
+    btn.innerHTML = '+';
+    btn.title = 'Adicionar tag';
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const tag = document.createElement('span');
+      tag.className = 'tag t-n editable';
+      tag.textContent = 'Nova tag';
+      tag.title = 'Clique para editar';
+      tag.addEventListener('click', (ev) => openTagEditor(tag, ev));
+      meta.insertBefore(tag, btn);
+      // Abrir editor de imediato
+      openTagEditor(tag, e);
+    };
+    meta.appendChild(btn);
+  });
+}
+
+// Override de addItem pra incluir as tags editáveis e botão de exclusão no novo card
+const _addItemOriginal = addItem;
+window.addItem = function(btn) {
+  _addItemOriginal(btn);
+  // Reaplica setup nos itens recém-criados
+  injectDeleteButtons();
+  setupTags();
+};
+
+// Override de addPerson pra incluir botão X nos novos chips/roster
+const _addPersonOriginal = addPerson;
+window.addPerson = function() {
+  _addPersonOriginal();
+  injectDeleteButtons();
+  setupTags();
+  updateRosterCount();
+};
+
+// ════════════════════════════════════════════════════
+// INIT — aplicar tudo no carregamento
+// ════════════════════════════════════════════════════
+updateStats();
+updatePackCounts();
+injectDeleteButtons();
+setupTags();
+updateRosterCount();
+</script>
+
+</body>
+</html>
